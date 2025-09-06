@@ -16,7 +16,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark">
       <head>
-        <link rel="icon" href="/favicon.ico" />
+        {/* ✅ Use your custom favicon */}
+        <link rel="icon" href="/logo-dsa.jpeg" type="image/jpeg" />
         <meta name="theme-color" content="#1e293b" />
       </head>
       <body className={`${inter.className} antialiased`}>

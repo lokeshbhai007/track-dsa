@@ -92,7 +92,12 @@ const StatsCards = ({ stats }) => {
                 </div>
                 
                 {/* Title */}
-                <p className="text-dark-300 text-sm font-medium">{stat.title}</p>
+                <p className="text-dark-300 text-sm font-medium group-hover:text-white transition-colors">
+                  {stat.title}
+                  <span className="block text-xs text-dark-400 group-hover:text-dark-200 mt-1">
+                    Click to filter
+                  </span>
+                </p>
                 
                 {/* Progress Bar for solved and retry */}
                 {(stat.title === 'Solved' || stat.title === 'Need Retry') && stats.total > 0 && (
@@ -113,7 +118,7 @@ const StatsCards = ({ stats }) => {
 
       {/* Performance Summary */}
       {stats.total > 0 && (
-        <div className="glass rounded-2xl p-6 border hidden border-white/10">
+        <div className="glass rounded-2xl p-6 border border-white/10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl p-3">

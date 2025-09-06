@@ -85,14 +85,17 @@ const SearchFilter = ({ searchTerm, setSearchTerm, filter, setFilter }) => {
                   <button
                     key={option.key}
                     onClick={() => setFilter(option.key)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all text-sm ${
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all text-sm relative ${
                       isActive
-                        ? `${option.bgColor} ${option.color} ${option.borderColor} border shadow-lg`
+                        ? `${option.bgColor} ${option.color} ${option.borderColor} border shadow-lg transform scale-105`
                         : 'bg-dark-700/50 text-dark-300 border border-dark-600 hover:bg-dark-600/50 hover:text-white'
                     }`}
                   >
                     <Icon className={`w-4 h-4 ${isActive && option.key === 'favorites' ? 'fill-current' : ''}`} />
                     <span className="hidden sm:inline">{option.label}</span>
+                    {isActive && (
+                      <div className="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                    )}
                   </button>
                 );
               })}
